@@ -1,66 +1,70 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { Button } from "@/components/ui/button";
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
 import {
+  Button, 
+  Input, 
+  Label,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from '@/components/ui'
 import {
   type TransferFormValues,
   transferFormSchema,
-} from "@/features/transfer/transfer-schema";
-import { formatBRL } from "@/lib/format-currency";
-import { getErrorMessage } from "@/lib/get-error-message";
+} from '@/features/transfer/transfer-schema'
 import {
   useAccountSummary,
   useTransferMutation,
-} from "@/hooks/use-account-queries";
+} from '@/hooks/use-account-queries'
+import { formatBRL, getErrorMessage } from '@/lib'
+import { messages } from '@/messages'
+
+const { 
+  labels, 
+  placeholders, 
+  transfer
+} = messages
 
 export function TransferPage() {
-  const summary = useAccountSummary();
-  const transfer = useTransferMutation();
+  const summary = useAccountSummary()
+  const transferMutation = useTransferMutation()
 
   const form = useForm<TransferFormValues>({
     resolver: zodResolver(transferFormSchema),
     defaultValues: {
-      toAccount: "",
+      toAccount: '',
       amount: 0,
-      description: "",
+      description: '',
     },
-  });
+  })
 
   return (
-    <div className="mx-auto max-w-lg space-y-8">
+    <div className='mx-auto max-w-lg space-y-8'>
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Transferência</h1>
-        <p className="text-muted-foreground">
-          Saldo atual:{" "}
+        <h1 className='text-3xl font-bold tracking-tight'>{transfer.title}</h1>
+        <p className='text-muted-foreground'>
+          {transfer.currentBalance}{' '}
           {summary.isSuccess ? (
-            <span className="font-medium text-foreground tabular-nums">
+            <span className='font-medium text-foreground tabular-nums'>
               {formatBRL(summary.data.balance)}
             </span>
           ) : (
-            "…"
+            messages.dashboard.ellipsis
           )}
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Nova transferência</CardTitle>
-          <CardDescription>
-            Preencha os dados. O saldo é atualizado após confirmação (mock).
-          </CardDescription>
+          <CardTitle>{transfer.newTransferTitle}</CardTitle>
+          <CardDescription>{transfer.newTransferDescription}</CardDescription>
         </CardHeader>
         <form
           onSubmit={form.handleSubmit((values: TransferFormValues) =>
-            transfer.mutate(
+            transferMutation.mutate(
               {
                 toAccount: values.toAccount,
                 amount: values.amount,
@@ -72,75 +76,73 @@ export function TransferPage() {
             ),
           )}
         >
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="toAccount">Conta de destino</Label>
+          <CardContent className='space-y-4'>
+            <div className='space-y-2'>
+              <Label htmlFor='toAccount'>{labels.toAccount}</Label>
               <Input
-                id="toAccount"
-                inputMode="numeric"
-                placeholder="ex: 12345"
-                {...form.register("toAccount")}
+                id='toAccount'
+                inputMode='numeric'
+                placeholder={placeholders.toAccount}
+                {...form.register('toAccount')}
               />
               {form.formState.errors.toAccount && (
-                <p className="text-sm text-destructive">
+                <p className='text-sm text-destructive'>
                   {form.formState.errors.toAccount.message}
                 </p>
               )}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="amount">Valor (R$)</Label>
+            <div className='space-y-2'>
+              <Label htmlFor='amount'>{labels.amount}</Label>
               <Input
-                id="amount"
-                type="number"
-                step="0.01"
-                min="0"
-                placeholder="0,00"
-                {...form.register("amount", {
+                id='amount'
+                type='number'
+                step='0.01'
+                min='0'
+                placeholder={placeholders.amount}
+                {...form.register('amount', {
                   setValueAs: (v) =>
-                    v === "" || v === undefined ? NaN : Number(v),
+                    v === '' || v === undefined ? NaN : Number(v),
                 })}
               />
               {form.formState.errors.amount && (
-                <p className="text-sm text-destructive">
+                <p className='text-sm text-destructive'>
                   {form.formState.errors.amount.message}
                 </p>
               )}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="description">Descrição (opcional)</Label>
+            <div className='space-y-2'>
+              <Label htmlFor='description'>{labels.description}</Label>
               <Input
-                id="description"
-                placeholder="Identificação do pagamento"
-                {...form.register("description")}
+                id='description'
+                placeholder={placeholders.description}
+                {...form.register('description')}
               />
               {form.formState.errors.description && (
-                <p className="text-sm text-destructive">
+                <p className='text-sm text-destructive'>
                   {form.formState.errors.description.message}
                 </p>
               )}
             </div>
-            {transfer.isError && (
-              <p className="text-sm text-destructive">
-                {getErrorMessage(
-                  transfer.error,
-                  "Não foi possível concluir a transferência.",
-                )}
+            {transferMutation.isError && (
+              <p className='text-sm text-destructive'>
+                {getErrorMessage(transferMutation.error, transfer.errorFallback)}
               </p>
             )}
-            {transfer.isSuccess && (
-              <p className="text-sm text-primary">
-                Transferência realizada. Novo saldo:{" "}
-                {formatBRL(transfer.data.balance)}.
+            {transferMutation.isSuccess && (
+              <p className='text-sm text-primary'>
+                {transfer.successPrefix}{' '}
+                {formatBRL(transferMutation.data.balance)}
+                {transfer.successSuffix}
               </p>
             )}
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={transfer.isPending} className="w-full">
-              {transfer.isPending ? "Processando…" : "Confirmar transferência"}
+            <Button type='submit' disabled={transferMutation.isPending} className='w-full'>
+              {transferMutation.isPending ? transfer.submitPending : transfer.submit}
             </Button>
           </CardFooter>
         </form>
       </Card>
     </div>
-  );
+  )
 }

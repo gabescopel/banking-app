@@ -1,16 +1,19 @@
-import { z } from "zod";
+import { z } from 'zod'
+import { messages } from '@/messages'
+
+const { validation } = messages
 
 export const transferFormSchema = z.object({
   toAccount: z
     .string()
-    .min(4, "Informe a conta de destino (mín. 4 caracteres)")
-    .regex(/^\d+$/, "Use apenas números na conta"),
+    .min(4, validation.transferToAccountMin)
+    .regex(/^\d+$/, validation.transferToAccountDigits),
   amount: z
-    .number({ invalid_type_error: "Informe um valor" })
-    .finite("Valor inválido")
-    .positive("O valor deve ser maior que zero")
-    .max(1_000_000, "Valor acima do limite permitido para esta simulação"),
-  description: z.string().max(120, "Máximo 120 caracteres").optional(),
-});
+    .number({ invalid_type_error: validation.amountInvalidType })
+    .finite(validation.amountFinite)
+    .positive(validation.amountPositive)
+    .max(1_000_000, validation.amountMax),
+  description: z.string().max(120, validation.descriptionMax).optional(),
+})
 
-export type TransferFormValues = z.infer<typeof transferFormSchema>;
+export type TransferFormValues = z.infer<typeof transferFormSchema>

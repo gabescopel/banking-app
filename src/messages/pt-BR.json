@@ -1,0 +1,107 @@
+{
+  "labels": {
+    "email": "E-mail",
+    "password": "Senha",
+    "name": "Nome",
+    "confirmPassword": "Confirmar senha",
+    "toAccount": "Conta de destino",
+    "amount": "Valor (R$)",
+    "description": "Descrição (opcional)"
+  },
+  "placeholders": {
+    "email": "email@exemplo.com",
+    "name": "Seu nome",
+    "toAccount": "ex: 12345",
+    "amount": "0,00",
+    "description": "Identificação do pagamento"
+  },
+  "validation": {
+    "emailInvalid": "E-mail inválido",
+    "passwordRequired": "Informe a senha",
+    "passwordMinLength": "A senha deve ter no mínimo 6 caracteres",
+    "nameMin": "Informe seu nome (mín. 2 caracteres)",
+    "nameMax": "Nome muito longo",
+    "confirmPasswordRequired": "Confirme a senha",
+    "passwordsMismatch": "As senhas não coincidem",
+    "transferToAccountMin": "Informe a conta de destino (mín. 4 caracteres)",
+    "transferToAccountDigits": "Use apenas números na conta",
+    "amountInvalidType": "Informe um valor",
+    "amountFinite": "Valor inválido",
+    "amountPositive": "O valor deve ser maior que zero",
+    "amountMax": "Valor acima do limite permitido para esta simulação",
+    "descriptionMax": "Máximo 120 caracteres"
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "description": "Use o e-mail e a senha do seu cadastro. Conta de demonstração:",
+      "demoSeparator": "/",
+      "submit": "Entrar",
+      "submitPending": "Entrando…",
+      "noAccount": "Não tem conta?",
+      "registerLink": "Cadastre-se",
+      "errorFallback": "Não foi possível entrar. Tente novamente."
+    },
+    "register": {
+      "title": "Criar conta",
+      "description": "Preencha os dados para acessar o painel (simulação com dados locais).",
+      "submit": "Cadastrar",
+      "submitPending": "Cadastrando…",
+      "hasAccount": "Já tem conta?",
+      "loginLink": "Entrar",
+      "errorFallback": "Não foi possível concluir o cadastro."
+    }
+  },
+  "layout": {
+    "brand": "Banco Simples",
+    "navHome": "Início",
+    "navTransfer": "Transferir",
+    "logout": "Sair"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "subtitle": "Resumo da sua conta (dados simulados).",
+    "balanceLabel": "Saldo disponível",
+    "transactionsTitle": "Transações recentes",
+    "transactionsSubtitle": "Últimos lançamentos na conta corrente",
+    "loading": "Carregando…",
+    "errorLoad": "Não foi possível carregar as transações.",
+    "empty": "Nenhuma transação ainda.",
+    "ellipsis": "…",
+    "dash": "—"
+  },
+  "transfer": {
+    "title": "Transferência",
+    "currentBalance": "Saldo atual:",
+    "newTransferTitle": "Nova transferência",
+    "newTransferDescription": "Preencha os dados. O saldo é atualizado após confirmação (mock).",
+    "submit": "Confirmar transferência",
+    "submitPending": "Processando…",
+    "errorFallback": "Não foi possível concluir a transferência.",
+    "successPrefix": "Transferência realizada. Novo saldo:",
+    "successSuffix": "."
+  },
+  "errors": {
+    "noSession": "Sem sessão"
+  },
+  "api": {
+    "unauthorized": "Não autorizado",
+    "notFound": "Rota mock não encontrada"
+  },
+  "mock": {
+    "auth": {
+      "emailTaken": "Este e-mail já está cadastrado.",
+      "emailNotFound": "E-mail não encontrado. Crie uma conta primeiro.",
+      "wrongPassword": "Senha incorreta.",
+      "defaultCustomerName": "Cliente"
+    },
+    "bank": {
+      "invalidAmount": "Valor inválido",
+      "insufficientBalance": "Saldo insuficiente",
+      "transferDescription": "Transferência para {account}",
+      "txnSalary": "Salário",
+      "txnGrocery": "Supermercado",
+      "txnStreaming": "Assinatura streaming"
+    }
+  }
+}

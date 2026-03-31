@@ -1,12 +1,13 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import type { AuthUser } from "@/domain/auth";
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { AuthUser } from '@/domain/auth'
+import { STORAGE_KEYS } from '@/constants'
 
 interface AuthState {
-  token: string | null;
-  user: AuthUser | null;
-  setSession: (token: string, user: AuthUser) => void;
-  clearSession: () => void;
+  token: string | null
+  user: AuthUser | null
+  setSession: (token: string, user: AuthUser) => void
+  clearSession: () => void
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -17,6 +18,6 @@ export const useAuthStore = create<AuthState>()(
       setSession: (token, user) => set({ token, user }),
       clearSession: () => set({ token: null, user: null }),
     }),
-    { name: "banking-auth" },
+    { name: STORAGE_KEYS.authPersist },
   ),
-);
+)

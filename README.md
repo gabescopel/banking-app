@@ -4,11 +4,7 @@ Aplicação web que simula um app bancário com foco em organização, UX e boas
 
 ## App publicado
 
-**Substitua pelo URL real após publicar o repositório** (ex.: Vercel, Netlify, Cloudflare Pages):
-
-- **Link para acessar:** _https://SEU-DEPLOY.vercel.app_
-
-Passos rápidos (Vercel): conecte o repositório GitHub/GitLab na [Vercel](https://vercel.com), defina o diretório raiz como `banking-app` (se o monorepo estiver na pasta pai) ou publique só esta pasta com `cd banking-app && npx vercel --prod`.
+- **Link para acessar:** _url_
 
 ## Como rodar o projeto
 
@@ -47,11 +43,12 @@ Outros comandos:
 ## Decisões técnicas adotadas
 
 - **SOLID:** a camada de domínio expõe tipos puros; o contrato `BankRepository` isola o acesso a dados (DIP). A UI e os hooks dependem dessa abstração via `BankRepositoryProvider`, permitindo trocar o mock por API real sem reescrever telas.
-- **KISS:** um único estado mock em memória (`mock-bank-state`) para saldo e extrato; fluxo linear login → painel → transferência.
-- **DRY:** formatação de moeda/data centralizada em `format-currency.ts`; mensagens de erro de Axios em `get-error-message.ts`; chaves de cache React Query em `accountQueryKeys`.
+- **KISS:** um único estado mock (saldo + extrato) com persistência em `localStorage` para manter o comportamento após refresh; fluxo linear login → painel → transferência.
+- **DRY:** utilitários de formatação em `src/lib/format.ts`; mensagens de erro de Axios em `src/lib/error-message.ts`; reexport centralizado no `src/lib/index.ts`.
 - **Axios + mock:** o cliente HTTP real existe (como pedido), mas um adapter customizado intercepta chamadas e devolve JSON — próximo de trocar por `baseURL` de API verdadeira.
 - **Sessão:** token e usuário no Zustand com `persist` para simular “manter logado” após recarregar a página.
 - **React Query:** leituras de saldo/extrato com cache e invalidação após transferência para manter a UI alinhada ao estado mock.
+- **Persistência no mock:** usuários criados no registro e estado do “banco” (saldo + transações) são restaurados via `localStorage`, evitando perda do cadastro/saldo após logout/refresh.
 
 ## Testes
 
@@ -84,6 +81,7 @@ Este projeto é **somente front-end com dados fictícios**. Em um app bancário 
 
 - API REST ou GraphQL real com autenticação OAuth2/OpenID Connect.
 - Testes de integração para transferência e extrato; MSW ou servidor de testes para o Axios.
+- Testes E2E cobrindo logout/login após cadastro e refresh mantendo estado persistido (usuário + saldo/extrato).
 - Temas claro/escuro e acessibilidade auditada (WCAG).
 - Internacionalização (i18n) e testes e2e (Playwright).
 - CI (GitHub Actions) com `npm run build` e `npm test` em cada push.
@@ -97,12 +95,8 @@ src/
   domain/         # Tipos de domínio
   features/       # Schemas por feature (ex.: transferência)
   hooks/          # React Query + repositório
-  infrastructure/ # Axios, adapter mock, estado em memória
+  infrastructure/ # Axios, adapter mock, estado persistido via localStorage
   pages/          # Rotas
   services/       # Implementação do repositório
   stores/         # Zustand (auth)
 ```
-
----
-
-Licença: uso educacional / demonstração.

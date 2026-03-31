@@ -1,15 +1,14 @@
-import axios, { type AxiosInstance } from "axios";
-import { mockAxiosAdapter } from "@/infrastructure/axios-mock-adapter";
-
-const BASE_URL = "/api";
+import axios, { type AxiosInstance } from 'axios'
+import { API_BASE_URL } from '@/constants'
+import { mockAxiosAdapter } from '@/infrastructure/axios-mock-adapter'
 
 export function createHttpClient(): AxiosInstance {
   const client = axios.create({
-    baseURL: BASE_URL,
+    baseURL: API_BASE_URL,
     adapter: mockAxiosAdapter,
-    headers: { "Content-Type": "application/json" },
-  });
-  return client;
+    headers: { 'Content-Type': 'application/json' },
+  })
+  return client
 }
 
-export const httpClient = createHttpClient();
+export const httpClient = createHttpClient()
