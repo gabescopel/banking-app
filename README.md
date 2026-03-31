@@ -4,7 +4,7 @@ Aplicação web que simula um app bancário com foco em organização, UX e boas
 
 ## App publicado
 
-- **Link para acessar:** _url_
+- **Link para acessar:** _https://banking-app-gilt.vercel.app/login_
 
 ## Como rodar o projeto
 
